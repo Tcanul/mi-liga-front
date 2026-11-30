@@ -555,6 +555,7 @@
               <option value="Defensa">Defensa</option>
               <option value="Medio">Medio</option>
               <option value="Delantero">Delantero</option>
+              <option value="DT">Director Tecnico</option>
             </select>
             <button type="submit" class="btn-primary-sm">
               {{ modoEdicionJugador ? 'Actualizar' : 'Agregar' }}
