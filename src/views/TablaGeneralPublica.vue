@@ -100,23 +100,7 @@
         </div>
       </div>
 
-      <!-- 📢 SECCIÓN DE AVISOS ACTIVOS DE LA LIGA -->
-      <div v-if="avisosActivos.length > 0" class="avisos-public-section">
-        <h3 class="avisos-section-title">📢 Avisos Oficiales del Torneo</h3>
-        <div class="avisos-grid-public">
-          <div v-for="aviso in avisosActivos" :key="aviso._id" class="aviso-public-card">
-            <div class="aviso-card-date">
-              <span>📅 {{ new Date(aviso.createdAt).toLocaleDateString() }}</span>
-            </div>
-            <div class="aviso-card-text">
-              <p>{{ aviso.texto }}</p>
-            </div>
-            <div v-if="aviso.texto && aviso.texto.length > 120" class="aviso-card-action">
-              <button class="btn-leer-mas" @click="abrirPopupAviso(aviso)">Ver completo</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      
 
       <!-- 🗓️ SECCIÓN DE ROL DE JUEGOS / PARTIDOS (LISTADO ESTRUCTURADO POR JORNADA) -->
       <div class="rol-public-section">
@@ -230,6 +214,24 @@
               </template>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- 📢 SECCIÓN DE AVISOS ACTIVOS DE LA LIGA -->
+      <div v-if="avisosActivos.length > 0" class="avisos-public-section">
+        <h3 class="avisos-section-title">📢 Avisos Oficiales del Torneo</h3>
+        <div class="avisos-grid-public">
+          <div v-for="aviso in avisosActivos" :key="aviso._id" class="aviso-public-card">
+            <div class="aviso-card-date">
+              <span>📅 {{ new Date(aviso.createdAt).toLocaleDateString() }}</span>
+            </div>
+            <div class="aviso-card-text">
+              <p>{{ aviso.texto }}</p>
+            </div>
+            <div v-if="aviso.texto && aviso.texto.length > 120" class="aviso-card-action">
+              <button class="btn-leer-mas" @click="abrirPopupAviso(aviso)">Ver completo</button>
+            </div>
+          </div>
         </div>
       </div>
     </main>
